@@ -7,7 +7,8 @@
       deadnix
       dotenv-linter
       eslint
-      hadolint
+      # hadolint: off while nixpkgs 2026-11-27 fails to build it (spdx,
+      # language-docker); bring back with dockerfile below once it builds.
       markdownlint-cli
       ruff
       shellcheck
@@ -24,7 +25,6 @@
         c = ["cppcheck"];
         cpp = ["cppcheck"];
         bash = ["shellcheck"];
-        dockerfile = ["hadolint"];
         dotenv = ["dotenv_linter"];
         gitcommit = ["commitlint"];
         go = ["golangcilint"];
