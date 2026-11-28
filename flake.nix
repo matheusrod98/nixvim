@@ -39,8 +39,7 @@
       home-manager.lib.homeManagerConfiguration {
         pkgs = import nixpkgs {
           inherit system;
-          # nixpkgs marks this plugin unfree (no license in its metadata).
-          config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "nvim-vtsls";
+          config.allowUnfree = true;
         };
 
         modules = [
