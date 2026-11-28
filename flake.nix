@@ -37,7 +37,11 @@
       homeDirectory ? "/tmp/nixvim",
     }:
       home-manager.lib.homeManagerConfiguration {
-        pkgs = import nixpkgs {inherit system;};
+        pkgs = import nixpkgs {
+          inherit system;
+          # nixpkgs marks this plugin unfree (no license in its metadata).
+          config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "nvim-vtsls";
+        };
 
         modules = [
           nixvim.homeModules.nixvim
@@ -48,6 +52,8 @@
               stateVersion = "25.05";
             };
             programs.home-manager.enable = true;
+            # nixvim follows this nixpkgs; say so, as the dotfiles do.
+            programs.nixvim.nixpkgs.source = nixpkgs.outPath;
           }
         ];
       };
